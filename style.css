@@ -1,0 +1,232 @@
+/* ── Tokens ─────────────────────────────────────────── */
+:root {
+    --bg:        #f0ede8;
+    --surface:   #ffffff;
+    --border:    #ddd8d0;
+    --text:      #1a1816;
+    --muted:     #7a746c;
+    --accent:    #c84b2f;
+    --accent-dk: #a33820;
+    --result-bg: #fff7f5;
+    --result-cl: #c84b2f;
+    --shadow:    0 8px 40px rgba(0,0,0,0.10);
+    --radius:    16px;
+    --transition: 0.3s ease;
+  }
+  
+  [data-theme="dark"] {
+    --bg:        #0f0e0d;
+    --surface:   #1c1a18;
+    --border:    #2e2b27;
+    --text:      #f0ede8;
+    --muted:     #8a837a;
+    --accent:    #e8694a;
+    --accent-dk: #c84b2f;
+    --result-bg: #241c19;
+    --result-cl: #e8694a;
+    --shadow:    0 8px 40px rgba(0,0,0,0.5);
+  }
+  
+  /* ── Reset ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: background var(--transition), color var(--transition);
+  }
+  
+  /* ── Theme toggle ────────────────────────────────────── */
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 14px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    gap: 6px;
+    transition: background var(--transition), border var(--transition), transform 0.15s;
+    z-index: 100;
+  }
+  
+  .theme-toggle:hover { transform: scale(1.06); }
+  
+  [data-theme="light"] .icon-moon,
+  [data-theme="dark"]  .icon-sun  { opacity: 0.3; }
+  [data-theme="light"] .icon-sun,
+  [data-theme="dark"]  .icon-moon { opacity: 1; }
+  
+  /* ── Card ────────────────────────────────────────────── */
+  main { width: 100%; max-width: 480px; }
+  
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    box-shadow: var(--shadow);
+    transition: background var(--transition), border var(--transition), box-shadow var(--transition);
+    animation: fadeUp 0.5s ease both;
+  }
+  
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ── Header ──────────────────────────────────────────── */
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  
+  .temp-icon {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--accent);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    font-weight: 400;
+  }
+  
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 28px;
+  }
+  
+  /* ── Form ────────────────────────────────────────────── */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  
+  label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  
+  input, select {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, background 0.3s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  
+  input:focus, select:focus {
+    border-color: var(--accent);
+  }
+  
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  
+  .form-group:first-of-type { margin-bottom: 20px; }
+  
+  .form-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .arrow {
+    font-size: 1.4rem;
+    color: var(--accent);
+    padding-bottom: 10px;
+    flex-shrink: 0;
+  }
+  
+  /* ── Button ──────────────────────────────────────────── */
+  #convertBtn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, opacity 0.2s;
+  }
+  
+  #convertBtn:not(:disabled):hover {
+    background: var(--accent-dk);
+    transform: translateY(-1px);
+  }
+  
+  #convertBtn:not(:disabled):active { transform: translateY(0); }
+  
+  #convertBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  
+  /* ── Result ──────────────────────────────────────────── */
+  .result-box {
+    margin-top: 20px;
+    min-height: 48px;
+    background: var(--result-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    transition: background var(--transition), border var(--transition);
+  }
+  
+  #result {
+    color: var(--result-cl);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color var(--transition);
+  }
+  
+  .result-box:empty,
+  .result-box:has(#result:empty) { opacity: 0.4; }
